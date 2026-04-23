@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebScan — Website Vulnerability Checker · localhost:3000</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════════ LOGIN PAGE ══════════════════ -->
+<div id="login-page" class="page active">
+  <div class="login-box">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div class="logo-text">Web<span>Scan</span></div>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to start scanning websites</p>
+
+    <label>Email</label>
+    <input type="email" id="login-email" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="login-pass" placeholder="••••••••" onkeypress="if(event.key==='Enter')doLogin()">
+    <div id="login-error" class="error-box"></div>
+    <button class="btn" onclick="doLogin()">Sign In</button>
+    <div class="switch-link">Don't have an account? <a onclick="showRegister()">Register</a></div>
+  </div>
+</div>
+
+<!-- ══════════════════ REGISTER PAGE ══════════════════ -->
+<div id="register-page" class="page">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;">
+  <div class="login-box">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div class="logo-text">Web<span>Scan</span></div>
+    </div>
+    <h2>Create account</h2>
+    <p class="subtitle">Start auditing websites for free</p>
+
+    <label>Full Name</label>
+    <input type="text" id="reg-name" placeholder="John Doe">
+    <label>Email</label>
+    <input type="email" id="reg-email" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="reg-pass" placeholder="Min 6 characters" onkeypress="if(event.key==='Enter')doRegister()">
+    <div id="reg-error" class="error-box"></div>
+    <button class="btn" onclick="doRegister()">Create Account</button>
+    <div class="switch-link">Already have an account? <a onclick="showLogin()">Sign in</a></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCANNER PAGE ══════════════════ -->
+<div id="scanner-page" class="page">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div class="logo-text">Web<span>Scan</span></div>
+    </div>
+    <div class="user-info">
+      <div class="avatar" id="user-avatar">U</div>
+      <span id="user-name-display">User</span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Website <span>Vulnerability</span> Scanner</h1>
+      <p>Analyze any website for security headers, SSL, DNS, and common flaws</p>
+    </div>
+
+    <div class="disclaimer">
+      <strong>ℹ️ Note:</strong> This scanner uses <strong>urlscan.io</strong> (free, no API key needed) and
+      browser-side checks. Results are informational only — always verify critical findings manually.
+      Do not scan websites you do not own or have permission to test.
+    </div>
+
+    <div class="scan-form">
+      <input type="text" id="target-url" placeholder="https://example.com" onkeypress="if(event.key==='Enter')startScan()">
+      <button class="scan-btn" id="scan-btn" onclick="startScan()">🔍 Scan Now</button>
+    </div>
+
+    <div id="error-box" class="error-box"></div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <div class="loader-text">Scanning… <span id="loading-step">Submitting URL</span></div>
+    </div>
+
+    <div id="results" style="display:none"></div>
+  </main>
+</div>
+
+<!-- Dev server badge -->
+<div class="dev-badge">🟢 <span>localhost:3000</span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
